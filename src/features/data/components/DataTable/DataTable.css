@@ -9,10 +9,6 @@
   margin-bottom: 12px;
 }
 
-.data-table-header h2 {
-  margin: 0;
-}
-
 .data-table-meta {
   display: flex;
   gap: 16px;
@@ -31,4 +27,31 @@
 
 .data-table-root {
   min-height: 240px;
+}
+
+.data-table-actions {
+  display: flex;
+  justify-content: end;
+  gap: 10px;
+}
+
+.data-table-root .cell-empty {
+  background: #fee2e2;
+}
+
+.data-table-root .tabulator-col-content {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  height: 100%;
+  min-height: 78px;
+}
+
+.data-table-root .tabulator-col-title {
+  flex: 0 0 auto;
+}
+
+.data-table-root .tabulator-header-filter {
+  flex: 0 0 auto;
+  margin-top: auto;
 }
