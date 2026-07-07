@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { DatasetProvider } from "../features/data/context/DatasetContext";
 import { VisualizationProvider } from "../features/visualization/context/VisualizationContext";
 import { useVisualization } from "../features/visualization/hooks/useVisualization";
@@ -11,14 +11,23 @@ import DataWorkspace from "../features/data/components/DataWorkspace/DataWorkspa
 
 function AppContent() {
   const [activeTab, setActiveTab] = useState<MainTabKey>("data");
-  const { isReady, datasetVersion } = useDataset();
-  const { resetCharts } = useVisualization();
+  const { dataset, isReady: isDatasetReady } = useDataset();
+  const { isReady: isVisualizationReady, resetCharts } = useVisualization();
+  const previousDatasetIdRef = useRef<string | null | undefined>(undefined);
 
   useEffect(() => {
-    resetCharts("line");
-  }, [datasetVersion, resetCharts]);
+    if (!isDatasetReady) return;
 
-  if (!isReady) {
+    const currentDatasetId = dataset?.id ?? null;
+
+    if (previousDatasetIdRef.current !== undefined && previousDatasetIdRef.current !== currentDatasetId) {
+      resetCharts();
+    }
+
+    previousDatasetIdRef.current = currentDatasetId;
+  }, [dataset?.id, isDatasetReady, resetCharts]);
+
+  if (!isDatasetReady || !isVisualizationReady) {
     return (
       <main className="app-shell">
         <div className="workspace-card">Загрузка...</div>

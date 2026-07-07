@@ -18,6 +18,7 @@ export type ColumnMeta = {
 };
 
 export type Dataset = {
+  id: string;
   name: string;
   sourceType: "csv" | "json";
   columns: ColumnMeta[];

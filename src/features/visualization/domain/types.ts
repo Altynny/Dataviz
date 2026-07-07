@@ -3,12 +3,16 @@ import type { EChartsOption } from "echarts";
 import type { Dataset } from "../../data/domain/types";
 
 export type ChartId = string;
-export type ChartType = "line" | "bar";
+export type ChartType = "empty" | "line" | "bar";
 
 export type ChartBase = {
   id: ChartId;
   type: ChartType;
   name: string;
+};
+
+export type EmptyChartSpec = ChartBase & {
+  type: "empty";
 };
 
 export type LineChartSpec = ChartBase & {
@@ -25,6 +29,7 @@ export type BarChartSpec = ChartBase & {
 };
 
 export type ChartSpecByType = {
+  empty: EmptyChartSpec;
   line: LineChartSpec;
   bar: BarChartSpec;
 };
@@ -32,10 +37,18 @@ export type ChartSpecByType = {
 export type ChartSpec = ChartSpecByType[ChartType];
 export type ChartPatch<T extends ChartType> = Partial<Omit<ChartSpecByType[T], "id" | "type">>;
 
+export type VisualizationTypeOption = {
+  type: ChartType;
+  label: string;
+  icon: string;
+};
+
 export type ChartEditorProps<TSpec extends ChartSpec> = {
   dataset: Dataset;
   chart: TSpec;
   onChange: (patch: Partial<Omit<TSpec, "id" | "type">>) => void;
+  availableTypes: VisualizationTypeOption[];
+  onTypeChange: (type: ChartType) => void;
 };
 
 export type ChartDefinition<TSpec extends ChartSpec> = {

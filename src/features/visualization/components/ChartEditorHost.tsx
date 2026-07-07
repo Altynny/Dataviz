@@ -1,16 +1,29 @@
 import type { Dataset } from "../../data/domain/types";
-import { chartRegistry } from "../domain/chartRegistry";
-import type { ChartSpec } from "../domain/types";
+import { visualizationRegistry } from "../domain/visualizationRegistry";
+import type { ChartSpec, ChartType } from "../domain/types";
 
 type Props = {
   dataset: Dataset;
   chart: ChartSpec;
   onChange: (patch: Partial<Omit<ChartSpec, "id" | "type">>) => void;
+  onChangeType: (type: ChartType) => void;
 };
 
-export default function ChartEditorHost({ dataset, chart, onChange }: Props) {
-  const definition = chartRegistry[chart.type];
-  const Editor = definition.Editor as React.ComponentType<any>;
+export default function ChartEditorHost({ dataset, chart, onChange, onChangeType }: Props) {
+  const definition = visualizationRegistry.getDefinition(chart.type);
+  const Editor = definition.Editor;
 
-  return <Editor dataset={dataset} chart={chart} onChange={onChange} />;
+  const availableTypes = visualizationRegistry
+    .getAllDefinitions()
+    .map((item) => ({ type: item.type, label: item.label, icon: item.icon }));
+
+  return (
+    <Editor
+      dataset={dataset}
+      chart={chart}
+      onChange={onChange}
+      availableTypes={availableTypes}
+      onTypeChange={onChangeType}
+    />
+  );
 }

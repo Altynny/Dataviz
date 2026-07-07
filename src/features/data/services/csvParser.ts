@@ -3,6 +3,7 @@ import type { Dataset } from "../domain/types";
 import { inferColumns } from "./columnInference";
 import { normalizeRow } from "./cellNormalizer";
 import { isSystemField } from "../domain/row";
+import { createId } from "../../../shared/utils/createId";
 
 export async function parseCsvFile(file: File): Promise<Dataset> {
 
@@ -21,7 +22,8 @@ export async function parseCsvFile(file: File): Promise<Dataset> {
             .map(normalizeRow);
            const fields = rows.length > 0 ? Object.keys(rows[0]).filter((field) => !isSystemField(field)) : [];
 
-          resolve({ name: file.name,
+          resolve({ id: createId(),
+                    name: file.name,
                     sourceType: "csv",
                     columns: inferColumns(rows, fields),
                     rows,});

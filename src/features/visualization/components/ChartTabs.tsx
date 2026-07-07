@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { chartRegistry } from "../domain/chartRegistry";
+import { visualizationRegistry } from "../domain/visualizationRegistry";
 import type { ChartSpec } from "../domain/types";
 import "./VisualizationWorkspace.css";
 
@@ -39,7 +39,7 @@ export default function ChartTabs({ charts, activeChartId, onSelect, onDelete, o
       <div className="chart-tabs__row">
         {charts.map((chart) => {
           const active = chart.id === activeChartId;
-          const definition = chartRegistry[chart.type];
+          const definition = visualizationRegistry.getDefinition(chart.type);
 
           return (
             <button

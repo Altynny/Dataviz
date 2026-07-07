@@ -2,6 +2,7 @@ import { isSystemField } from "../domain/row";
 import type { Dataset, DataRow, } from "../domain/types";
 import { normalizeRow } from "./cellNormalizer";
 import { inferColumns, } from "./columnInference";
+import { createId } from "../../../shared/utils/createId";
 
 function normalizeJson(value: unknown): DataRow[] {
 
@@ -28,7 +29,8 @@ export async function parseJsonFile(file: File): Promise<Dataset> {
 
   const fields = rows.length > 0 ? Object.keys(rows[0]).filter((field) => !isSystemField(field)) : [];
 
-  return { name: file.name,
+  return { id: createId(),
+           name: file.name,
            sourceType: "json",
            columns: inferColumns(rows, fields),
            rows,};

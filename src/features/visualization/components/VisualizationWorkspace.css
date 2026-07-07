@@ -4,13 +4,6 @@
   gap: 16px;
 }
 
-.visualization-workspace__header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-end;
-  gap: 16px;
-}
-
 .chart-tabs {
   width: 100%;
 }
@@ -143,19 +136,4 @@
   .visualization-workspace__grid {
     grid-template-columns: 1fr;
   }
-}
-
-.visualization-workspace__actions {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
-
-.visualization-workspace__picker {
-  min-width: 180px;
-  padding: 10px 12px;
-  border: 1px solid #d1d5db;
-  border-radius: 10px;
-  font: inherit;
-  background: #fff;
 }

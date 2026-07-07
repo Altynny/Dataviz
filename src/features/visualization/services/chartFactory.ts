@@ -1,6 +1,6 @@
 import type { ChartSpec, ChartType } from "../domain/types";
-import { chartRegistry } from "../domain/chartRegistry";
+import { visualizationRegistry } from "../domain/visualizationRegistry";
 
 export function createChartSpec(type: ChartType): ChartSpec {
-  return chartRegistry[type].createDefaultSpec();
+  return visualizationRegistry.getDefinition(type).createDefaultSpec();
 }
