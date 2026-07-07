@@ -1,0 +1,84 @@
+.dashboard-card {
+  position: absolute;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid #e5e7eb;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  overflow: hidden;
+}
+
+.dashboard-card__header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid #e5e7eb;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+}
+
+.dashboard-card__icon {
+  flex: 0 0 auto;
+}
+
+.dashboard-card__grip {
+  flex: 1 1 auto;
+  text-align: center;
+  color: #d1d5db;
+  letter-spacing: 2px;
+  font-size: 12px;
+}
+
+.dashboard-card__remove {
+  flex: 0 0 auto;
+  width: 20px;
+  height: 20px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  opacity: 0.6;
+}
+
+.dashboard-card__remove:hover {
+  opacity: 1;
+  background: #f3f4f6;
+}
+
+.dashboard-card__body {
+  position: relative;
+  flex: 1 1 auto;
+  min-height: 0;
+}
+
+.dashboard-card__body .chart-preview {
+  min-height: 0;
+  height: 100%;
+}
+
+.dashboard-card__body .chart-preview__container {
+  height: 100%;
+}
+
+.dashboard-card__resize-handle {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: 18px;
+  height: 18px;
+  cursor: nwse-resize;
+  touch-action: none;
+}
+
+.dashboard-card__resize-handle::after {
+  content: "";
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  width: 8px;
+  height: 8px;
+  border-right: 2px solid #9ca3af;
+  border-bottom: 2px solid #9ca3af;
+}

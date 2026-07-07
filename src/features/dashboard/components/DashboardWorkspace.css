@@ -1,0 +1,43 @@
+.dashboard-workspace {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.dashboard-workspace__title {
+  padding: 12px 16px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font: inherit;
+  font-size: 20px;
+  font-weight: 600;
+  background: #fff;
+}
+
+.dashboard-workspace__toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.dashboard-workspace__picker {
+  min-width: 220px;
+  padding: 10px 12px;
+  border: 1px solid #d1d5db;
+  border-radius: 10px;
+  font: inherit;
+  background: #fff;
+}
+
+.dashboard-workspace__export {
+  margin-left: auto;
+}
+
+.dashboard-workspace__canvas {
+  position: relative;
+  width: 100%;
+  border: 1px dashed #d1d5db;
+  border-radius: 18px;
+  background: #f9fafb;
+  overflow: auto;
+}

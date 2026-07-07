@@ -3,8 +3,11 @@ import { DatasetProvider } from "../features/data/context/DatasetContext";
 import { VisualizationProvider } from "../features/visualization/context/VisualizationContext";
 import { useVisualization } from "../features/visualization/hooks/useVisualization";
 import VisualizationWorkspace from "../features/visualization/components/VisualizationWorkspace";
+import { DashboardProvider } from "../features/dashboard/context/DashboardContext";
+import DashboardWorkspace from "../features/dashboard/components/DashboardWorkspace";
+import { EssayProvider } from "../features/essay/context/EssayContext";
+import EssayWorkspace from "../features/essay/components/EssayWorkspace";
 import MainTabs, { type MainTabKey } from "./components/MainTabs";
-import WorkspacePlaceholder from "./components/WorkspacePlaceholder";
 import "./App.css";
 import { useDataset } from "../features/data/hooks/useDataset";
 import DataWorkspace from "../features/data/components/DataWorkspace/DataWorkspace";
@@ -44,12 +47,8 @@ function AppContent() {
       <main className="app-shell__content">
         {activeTab === "data" && <DataWorkspace />}
         {activeTab === "visualizations" && <VisualizationWorkspace />}
-        {activeTab === "dashboard" && (
-          <WorkspacePlaceholder
-            title="Дашборд"
-            description="Здесь будет общий отчёт, кросс-фильтрация и компоновка нескольких графиков."
-          />
-        )}
+        {activeTab === "dashboard" && <DashboardWorkspace />}
+        {activeTab === "essay" && <EssayWorkspace />}
       </main>
     </div>
   );
@@ -59,7 +58,11 @@ export default function App() {
   return (
     <DatasetProvider>
       <VisualizationProvider>
-        <AppContent />
+        <DashboardProvider>
+          <EssayProvider>
+            <AppContent />
+          </EssayProvider>
+        </DashboardProvider>
       </VisualizationProvider>
     </DatasetProvider>
   );

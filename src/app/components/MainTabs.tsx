@@ -1,4 +1,4 @@
-export type MainTabKey = "data" | "visualizations" | "dashboard";
+export type MainTabKey = "data" | "visualizations" | "dashboard" | "essay";
 
 type TabItem = {
   key: MainTabKey;
@@ -9,6 +9,7 @@ const tabs: TabItem[] = [
   { key: "data", label: "Данные" },
   { key: "visualizations", label: "Визуализация" },
   { key: "dashboard", label: "Дашборд" },
+  { key: "essay", label: "Вычислительное эссе" },
 ];
 
 type Props = {

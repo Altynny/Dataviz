@@ -1,0 +1,72 @@
+.essay-sidebar {
+  width: 260px;
+  flex: 0 0 auto;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+  padding: 16px;
+  align-self: flex-start;
+  position: sticky;
+  top: 0;
+}
+
+.essay-sidebar__title {
+  margin: 0 0 12px;
+  font-size: 16px;
+}
+
+.essay-sidebar__list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.essay-sidebar__item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px;
+  border-radius: 10px;
+  border: 1px solid transparent;
+  cursor: grab;
+}
+
+.essay-sidebar__item:hover {
+  background: #f9fafb;
+}
+
+.essay-sidebar__item--over {
+  border-color: #111827;
+  background: #f3f4f6;
+}
+
+.essay-sidebar__handle {
+  flex: 0 0 auto;
+  color: #9ca3af;
+}
+
+.essay-sidebar__icon {
+  flex: 0 0 auto;
+}
+
+.essay-sidebar__name {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  font-size: 14px;
+}
+
+.essay-sidebar__toggle {
+  flex: 0 0 auto;
+}
+
+.essay-sidebar__empty {
+  font-size: 13px;
+  color: #6b7280;
+}
