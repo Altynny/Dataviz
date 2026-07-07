@@ -1,0 +1,28 @@
+.text-chart-view {
+  height: 100%;
+  overflow: auto;
+  padding: 12px 20px;
+}
+
+.text-chart-view__empty {
+  padding: 40px 20px;
+  text-align: center;
+  color: #6b7280;
+}
+
+.text-chart-view__markdown {
+  line-height: 1.6;
+}
+
+.text-chart-view__markdown :first-child {
+  margin-top: 0;
+}
+
+.text-chart-view__iframe {
+  margin-top: 16px;
+}
+
+.text-chart-view__iframe iframe {
+  width: 100%;
+  border: 0;
+}

@@ -3,12 +3,14 @@ import type { EChartsOption } from "echarts";
 import type { Dataset } from "../../data/domain/types";
 
 export type ChartId = string;
-export type ChartType = "empty" | "line" | "bar";
+export type ChartType = "empty" | "line" | "bar" | "scatter" | "pie" | "wordcloud" | "heatmap" | "text";
 
 export type ChartBase = {
   id: ChartId;
   type: ChartType;
   name: string;
+  showAxisTitles: boolean;
+  showLegend: boolean;
 };
 
 export type EmptyChartSpec = ChartBase & {
@@ -28,10 +30,45 @@ export type BarChartSpec = ChartBase & {
   valueField: string | null;
 };
 
+export type ScatterChartSpec = ChartBase & {
+  type: "scatter";
+  xField: string | null;
+  yField: string | null;
+};
+
+export type PieChartSpec = ChartBase & {
+  type: "pie";
+  categoryField: string | null;
+  valueField: string | null;
+};
+
+export type WordCloudChartSpec = ChartBase & {
+  type: "wordcloud";
+  field: string | null;
+};
+
+export type HeatmapChartSpec = ChartBase & {
+  type: "heatmap";
+  xField: string | null;
+  yField: string | null;
+  valueField: string | null;
+};
+
+export type TextChartSpec = ChartBase & {
+  type: "text";
+  markdown: string;
+  iframeHtml: string;
+};
+
 export type ChartSpecByType = {
   empty: EmptyChartSpec;
   line: LineChartSpec;
   bar: BarChartSpec;
+  scatter: ScatterChartSpec;
+  pie: PieChartSpec;
+  wordcloud: WordCloudChartSpec;
+  heatmap: HeatmapChartSpec;
+  text: TextChartSpec;
 };
 
 export type ChartSpec = ChartSpecByType[ChartType];

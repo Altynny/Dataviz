@@ -2,6 +2,7 @@ import type { ChartEditorProps, BarChartSpec, ChartType } from "../../domain/typ
 import ChartEditorShell from "../../editor/components/ChartEditorShell";
 import EditorSection from "../../editor/components/EditorSection";
 import CategoryValueMappingBlock from "../../editor/blocks/CategoryValueMappingBlock";
+import DisplayToggleBlock from "../../editor/blocks/DisplayToggleBlock";
 
 type Props = ChartEditorProps<BarChartSpec>;
 
@@ -21,6 +22,15 @@ export default function BarChartEditor({ dataset, chart, onChange, availableType
           valueField={chart.valueField}
           onCategoryChange={(categoryField) => onChange({ categoryField })}
           onValueChange={(valueField) => onChange({ valueField })}
+        />
+      </EditorSection>
+
+      <EditorSection title="Отображение">
+        <DisplayToggleBlock
+          showAxisTitles={chart.showAxisTitles}
+          onShowAxisTitlesChange={(showAxisTitles) => onChange({ showAxisTitles })}
+          showLegend={chart.showLegend}
+          onShowLegendChange={(showLegend) => onChange({ showLegend })}
         />
       </EditorSection>
     </ChartEditorShell>

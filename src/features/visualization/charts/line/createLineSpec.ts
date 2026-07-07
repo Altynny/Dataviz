@@ -9,5 +9,7 @@ export function createLineSpec(): LineChartSpec {
     xField: null,
     yField: null,
     smooth: false,
+    showAxisTitles: true,
+    showLegend: true,
   };
 }

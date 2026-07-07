@@ -6,5 +6,7 @@ export function createEmptySpec(): EmptyChartSpec {
     id: createId(),
     type: "empty",
     name: "Новая визуализация",
+    showAxisTitles: true,
+    showLegend: true,
   };
 }

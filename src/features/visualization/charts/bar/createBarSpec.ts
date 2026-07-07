@@ -8,5 +8,7 @@ export function createBarSpec(): BarChartSpec {
     name: "Столбчатый график",
     categoryField: null,
     valueField: null,
+    showAxisTitles: true,
+    showLegend: true,
   };
 }

@@ -3,6 +3,7 @@ import ChartEditorShell from "../../editor/components/ChartEditorShell";
 import EditorSection from "../../editor/components/EditorSection";
 import AxisMappingBlock from "../../editor/blocks/AxisMappingBlock";
 import SeriesStyleBlock from "../../editor/blocks/SeriesStyleBlock";
+import DisplayToggleBlock from "../../editor/blocks/DisplayToggleBlock";
 
 type Props = ChartEditorProps<LineChartSpec>;
 
@@ -29,6 +30,15 @@ export default function LineChartEditor({ dataset, chart, onChange, availableTyp
         <SeriesStyleBlock
           smooth={chart.smooth}
           onSmoothChange={(smooth) => onChange({ smooth })}
+        />
+      </EditorSection>
+
+      <EditorSection title="Отображение">
+        <DisplayToggleBlock
+          showAxisTitles={chart.showAxisTitles}
+          onShowAxisTitlesChange={(showAxisTitles) => onChange({ showAxisTitles })}
+          showLegend={chart.showLegend}
+          onShowLegendChange={(showLegend) => onChange({ showLegend })}
         />
       </EditorSection>
     </ChartEditorShell>

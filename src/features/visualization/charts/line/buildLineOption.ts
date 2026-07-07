@@ -13,15 +13,30 @@ export function buildLineOption(dataset: Dataset, spec: LineChartSpec): EChartsO
   if (dataset.rows.length === 0) return null;
 
   const xField = spec.xField;
+  const xMeta = xField ? dataset.columns.find((column) => column.field === xField) : null;
   const categories = dataset.rows.map((row, index) => (xField ? formatCategoryLabel(row[xField], index) : String(index + 1)));
   const seriesData = dataset.rows.map((row) => normalizeNumber(row[yField]));
 
   return {
     title: { text: spec.name, left: "center" },
     tooltip: { trigger: "axis" },
-    grid: { left: 48, right: 24, top: 64, bottom: 48, containLabel: true },
-    xAxis: { type: "category", data: categories, axisLabel: { hideOverlap: true } },
-    yAxis: { type: "value", scale: true },
+    legend: spec.showLegend ? { data: [yMeta.title], top: 32 } : undefined,
+    grid: { left: 48, right: 24, top: spec.showLegend ? 88 : 64, bottom: spec.showAxisTitles ? 68 : 48, containLabel: true },
+    xAxis: {
+      type: "category",
+      data: categories,
+      name: spec.showAxisTitles ? (xMeta?.title ?? "") : undefined,
+      nameLocation: "middle",
+      nameGap: 32,
+      axisLabel: { hideOverlap: true },
+    },
+    yAxis: {
+      type: "value",
+      scale: true,
+      name: spec.showAxisTitles ? yMeta.title : undefined,
+      nameLocation: "middle",
+      nameGap: 48,
+    },
     series: [
       {
         name: yMeta.title,
